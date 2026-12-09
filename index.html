@@ -47,8 +47,8 @@ a{color:var(--au2)}
 <p class="mu"><a href="#" id="lo">لاگ آؤٹ</a></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>
 <script>
-const {Client,Account,Databases,ID,Query,Permission,Role}=Appwrite;
-const EP='https://sgp.cloud.appwrite.io/v1',PID='6b18de040039b2a3f545',DB='6b18deb1000d3075c6c6',COL='Daroodpak',CFG='config';
+const {Client,Account,Databases,ID,Query,Permission,Role}=Appwr
+const EP='https://sgp.cloud.appwrite.io/v1',PID='6b18de040039b2a3f545',DB='6b18de83002b831d1562',COL='6b18deb1000d3075c6c6',CFG='config';
 const client=new Client().setEndpoint(EP).setProject(PID),acc=new Account(client),db=new Databases(client);
 const $=i=>document.getElementById(i),show=(i,v)=>$(i).style.display=v?'':'none';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
