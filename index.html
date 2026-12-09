@@ -1,4 +1,5 @@
-⅞<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="ur" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d2e"><title>دُرود پاک کاؤنٹر</title>
@@ -47,7 +48,7 @@ a{color:var(--au2)}
 <p class="mu"><a href="#" id="lo">لاگ آؤٹ</a></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>
 <script>
-const {Client,Account,Databases,ID,Query,Permission,Role}=Appwr
+const {Client,Account,Databases,ID,Query,Permission,Role}=Appwrite;
 const EP='https://sgp.cloud.appwrite.io/v1',PID='6b18de040039b2a3f545',DB='6b18de83002b831d1562',COL='6b18deb1000d3075c6c6',CFG='config';
 const client=new Client().setEndpoint(EP).setProject(PID),acc=new Account(client),db=new Databases(client);
 const $=i=>document.getElementById(i),show=(i,v)=>$(i).style.display=v?'':'none';
@@ -100,9 +101,9 @@ async function api(p,b){
  const l=await db.listDocuments(DB,COL,[Query.limit(100)]);
  const board=l.documents.filter(d=>d.$id!==CFG).map(d=>{const x=pj(d);return{u:d.$id,name:d.name,today:x.day===dt?(x.today||0):0,total:d.count||0}});
  return{me:{u:u.$id,name:u.name,admin},target:c.count,board};
- }
- async function load(){try{st=await api('state');show('auth',0);show('app',1);render()}catch(e){if(e.code===401){st=null;show('app',0);show('auth',1)}else if(!st){show('auth',1);$('er').textContent=e.code+' '+e.message}}}
-function render(){if(!st)return;const me=st.board.find(x=>x.u===st.me.u)||{today:0};
+}
+async function load(){try{st=await api('state');show('auth',0);show('app',1);render()}catch(e){if(e.code===401){st=null;show('app',0);show('auth',1)}else if(!st){show('auth',1);$('er').textContent=e.code+' '+e.message}}}
+function render(){if(!st)return;const t=today(),me=st.board.find(x=>x.u===st.me.u)||{today:0};
  $('hi').textContent='السلام علیکم، '+st.me.name;$('mine').textContent=nf(me.today);
  $('tl').textContent='ٹارگٹ: '+nf(st.target)+(me.today>=st.target?' ✅ پورا':'');
  $('rg').style.strokeDashoffset=553*(1-Math.min(1,me.today/st.target));
