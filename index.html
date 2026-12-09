@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+⅞<!DOCTYPE html>
 <html lang="ur" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d2e"><title>دُرود پاک کاؤنٹر</title>
@@ -100,8 +100,8 @@ async function api(p,b){
  const l=await db.listDocuments(DB,COL,[Query.limit(100)]);
  const board=l.documents.filter(d=>d.$id!==CFG).map(d=>{const x=pj(d);return{u:d.$id,name:d.name,today:x.day===dt?(x.today||0):0,total:d.count||0}});
  return{me:{u:u.$id,name:u.name,admin},target:c.count,board};
-}
-async function load(){try{st=await api('state');show('auth',0);show('app',1);render()}catch(e){if(e.code===401){st=null;show('app',0);show('auth',1)}else if(!st){show('auth',1);$('er').textContent='سرور سے رابطہ نہیں ہو سکا'}}}
+ }
+ async function load(){try{st=await api('state');show('auth',0);show('app',1);render()}catch(e){if(e.code===401){st=null;show('app',0);show('auth',1)}else if(!st){show('auth',1);$('er').textContent=e.code+' '+e.message}}}
 function render(){if(!st)return;const me=st.board.find(x=>x.u===st.me.u)||{today:0};
  $('hi').textContent='السلام علیکم، '+st.me.name;$('mine').textContent=nf(me.today);
  $('tl').textContent='ٹارگٹ: '+nf(st.target)+(me.today>=st.target?' ✅ پورا':'');
