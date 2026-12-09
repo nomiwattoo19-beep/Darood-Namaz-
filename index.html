@@ -1,124 +1,73 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b3d2e"><title>دُرود پاک کاؤنٹر</title>
+<meta name="theme-color" content="#092f27">
+<title>روشنی کا سفر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0b3d2e;--g2:#145a43;--au:#d4af37;--au2:#f1d67a;--cr:#fbf6e6;box-sizing:border-box}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cr);font-family:"Noto Naskh Arabic","Geeza Pro",serif;line-height:1.8;
-background:radial-gradient(circle at top,var(--g2),var(--g) 70%) fixed;
-padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-.w{max-width:480px;margin:auto;padding:14px 0 30px}
-.hd{text-align:center;padding:10px 0}
-.bis{font-family:Amiri,serif;font-size:28px;color:var(--au2)}
-.sal{font-family:Amiri,serif;font-size:22px;color:var(--au)}
-h1{font-size:20px;margin:2px 0;font-weight:700}
-.card{background:rgba(6,40,29,.72);border:1px solid var(--au);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 0 0 4px rgba(212,175,55,.08),0 8px 24px rgba(0,0,0,.3)}
-h2{font-size:17px;margin:0 0 8px;color:var(--au2);text-align:center}
-.ring{position:relative;width:200px;height:200px;margin:4px auto}
-.ring svg{transform:rotate(-90deg)}
-.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.n b{font-size:42px;color:var(--au2);line-height:1.1}.n span{font-size:13px;opacity:.8}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px;flex:1;min-width:64px;background:linear-gradient(var(--au2),var(--au));color:#2a2108}
-button.o{background:transparent;color:var(--au2);border:1px solid var(--au)}
-input{font:inherit;width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid var(--au);background:rgba(255,255,255,.08);color:var(--cr)}
-.row input{flex:2;width:auto;min-width:80px;margin:0}
-.p{display:flex;justify-content:space-between;padding:9px 4px;border-top:1px solid rgba(212,175,55,.25)}
-.p:first-of-type{border-top:0}.me{color:var(--au2);font-weight:700}
-.err{color:#ffb4a8;text-align:center;min-height:24px}.mu{text-align:center;opacity:.8;font-size:14px}
-a{color:var(--au2)}
-</style></head><body><div class="w">
-<div class="hd"><div class="bis">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div><div class="sal">اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ</div><h1>دُرود پاک کاؤنٹر</h1></div>
-<div id="auth" class="card" style="display:none"><h2 id="at">لاگ اِن</h2>
-<input id="nm" placeholder="آپ کا نام" style="display:none"><input id="us" dir="ltr" placeholder="یوزر نیم" autocapitalize="none"><input id="pw" dir="ltr" type="password" placeholder="پاس ورڈ">
-<div class="err" id="er"></div><div class="row"><button id="go">آگے بڑھیں</button></div>
-<p class="mu"><a href="#" id="sw">نیا اکاؤنٹ بنائیں</a></p></div>
-<div id="app" style="display:none">
-<div class="card"><h2 id="hi"></h2><div class="ring"><svg width="200" height="200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(212,175,55,.2)" stroke-width="10"/><circle id="rg" cx="100" cy="100" r="88" fill="none" stroke="#f1d67a" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" style="transition:.4s"/></svg>
-<div class="n"><b id="mine">0</b><span id="tl"></span></div></div>
-<div class="row"><button data-n="1">+1</button><button data-n="11">+11</button><button data-n="100">+100</button><button data-n="500">+500</button></div>
-<div class="row"><input id="c" dir="ltr" type="number" inputmode="numeric" placeholder="گنتی لکھیں"><button id="add">شامل کریں</button><button class="o" id="undo">−1</button></div></div>
-<div class="card"><h2>گروپ کا آج کا کل</h2><div class="n" style="position:static"><b id="gt">0</b></div></div>
-<div class="card"><h2>آج — تمام دوست</h2><div id="td"></div></div>
-<div class="card"><h2>کل ملا کر</h2><div id="tt"></div></div>
-<div class="card" id="ad" style="display:none"><h2>روزانہ کا ٹارگٹ (ایڈمن)</h2><div class="row" style="margin:0"><input id="ti" dir="ltr" type="number"><button id="ts">سیٹ کریں</button></div></div>
-<p class="mu"><a href="#" id="lo">لاگ آؤٹ</a></p></div></div>
+:root{--bg:#071f1b;--panel:#10382f;--panel2:#16483b;--gold:#e7c66b;--gold2:#f6e6ae;--cream:#fff9e9;--muted:#b8c9bf;--line:rgba(231,198,107,.25);--green:#8fdaa6;--red:#ffb4a8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#28624d 0,#0c3028 42%,var(--bg) 100%);color:var(--cream);font-family:'Noto Naskh Arabic',serif;line-height:1.7;padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom)}button,input,select{font:inherit}.wrap{max-width:560px;margin:auto;padding:12px 0 35px}.top{text-align:center;padding:13px 8px 17px}.brand{font-family:Amiri,serif;font-size:36px;color:var(--gold2);line-height:1.35;text-shadow:0 2px 14px #000}.salawat{font-family:Amiri,serif;color:var(--gold);font-size:19px;margin-top:8px}.date-line{font-size:12px;color:var(--muted);margin-top:5px}.panel{background:linear-gradient(145deg,rgba(21,70,56,.97),rgba(8,43,35,.97));border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 12px 32px rgba(0,0,0,.17)}.panel h2{margin:0 0 11px;font-size:18px;color:var(--gold2);text-align:center}.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold2)}.center{text-align:center}.small{font-size:12px}.btn{cursor:pointer;border:0;border-radius:14px;padding:10px 14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2c260f;font-weight:700}.btn:active{transform:scale(.98)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--gold2)}.btn.danger{background:transparent;border:1px solid #a96b62;color:var(--red)}.btn.full{width:100%}.field{width:100%;border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:rgba(0,0,0,.18);color:var(--cream);outline:none;margin:5px 0}.field:focus{border-color:var(--gold)}.field::placeholder{color:#aabbb1}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.row>*{flex:1;min-width:0}.error{color:var(--red);min-height:22px;text-align:center;font-size:13px}.auth{max-width:440px;margin:20px auto}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 10px;scrollbar-width:none}.tabs button{white-space:nowrap;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(8,35,29,.6);color:var(--muted);font-size:13px}.tabs button.active{background:var(--gold);color:#2c260f;border-color:var(--gold);font-weight:700}.view{display:none}.view.active{display:block}.greeting{display:flex;justify-content:space-between;align-items:center;gap:8px}.greeting strong{font-size:16px;color:var(--gold2)}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--gold2);font-size:11px}.counter-card{text-align:center;padding:17px 14px}.ring{width:205px;height:205px;position:relative;margin:10px auto 5px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}.ring .track{stroke:rgba(231,198,107,.15)}.ring .progress{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:603;stroke-dashoffset:603;transition:stroke-dashoffset .35s}.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.count-num{font-family:Amiri,serif;font-size:48px;line-height:1.2;color:var(--gold2);font-weight:700}.count-label{font-size:12px;color:var(--muted)}.tap-btn{width:142px;height:142px;border-radius:50%;border:7px solid rgba(255,255,255,.12);outline:2px solid var(--gold);background:radial-gradient(circle at 35% 25%,#f8e8b1,#d7ad49 70%,#aa7e25);color:#30270d;font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:8px auto;box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 3px 8px rgba(255,255,255,.45);cursor:pointer}.tap-btn span{font-size:12px}.tap-btn:active{transform:scale(.96)}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cat{border:1px solid var(--line);background:rgba(0,0,0,.12);border-radius:15px;padding:10px;text-align:right;color:var(--cream);cursor:pointer}.cat.active{border-color:var(--gold);background:rgba(231,198,107,.13)}.cat b{display:block;color:var(--gold2);font-size:14px}.cat span{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border:1px solid var(--line);border-radius:15px;background:rgba(0,0,0,.12)}.stat b{display:block;color:var(--gold2);font-size:23px}.stat span{font-size:12px;color:var(--muted)}.list-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(231,198,107,.1)}.list-row b{color:var(--gold2)}.prayer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid rgba(231,198,107,.1)}.check{width:23px;height:23px;accent-color:#d8b34f}.time{color:var(--gold2);font-weight:700;direction:ltr}.notice{border:1px solid var(--line);border-radius:13px;padding:10px;color:var(--muted);font-size:12px;background:rgba(0,0,0,.12)}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}a{color:var(--gold2)}@media(min-width:520px){.wrap{padding-top:20px}.panel{padding:19px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">روشنی کا سفر</div><div class="salawat">اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ</div><div class="date-line" id="todayLabel"></div></header>
+<section id="auth" class="panel auth hidden"><h2 id="authTitle">لاگ اِن</h2><input id="nameInput" class="field hidden" placeholder="آپ کا نام"><input id="userInput" class="field" dir="ltr" autocomplete="username" placeholder="یوزر نیم"><input id="passInput" class="field" dir="ltr" type="password" autocomplete="current-password" placeholder="پاس ورڈ"><div id="authError" class="error"></div><button id="authGo" class="btn full">آگے بڑھیں</button><p class="center small"><a href="#" id="authSwitch">نیا اکاؤنٹ بنائیں</a></p></section>
+<section id="app" class="hidden">
+<div class="panel greeting"><div><div class="muted">السلام علیکم</div><strong id="helloName">خوش آمدید</strong></div><span id="adminBadge" class="pill hidden">ایڈمن</span><button id="logout" class="btn ghost">لاگ آؤٹ</button></div>
+<nav class="tabs"><button class="active" data-tab="home">ہوم</button><button data-tab="prayers">نماز کاؤنٹر</button><button data-tab="times">نماز کے اوقات</button><button data-tab="group">گروپ</button><button data-tab="reports">رپورٹ</button><button data-tab="admin" id="adminTab" class="hidden">ایڈمن</button></nav>
+<section id="home" class="view active">
+<div class="panel counter-card"><h2 id="counterTitle">درود و سلام</h2><div class="muted">آج کی تعداد</div><div class="ring"><svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="96"/><circle class="progress" id="progressRing" cx="100" cy="100" r="96"/></svg><div class="ring-center"><div id="todayCount" class="count-num">0</div><div class="count-label">آج کی تعداد</div><div id="goalText" class="small gold">ہدف: 5000</div></div></div><button id="tapCounter" class="tap-btn">+1<span>شامل کریں</span></button><div class="muted">کل تعداد: <b id="totalCount" class="gold">0</b></div><div class="row"><button class="btn ghost" data-add="11">+11</button><button class="btn ghost" data-add="33">+33</button><button class="btn ghost" data-add="100">+100</button><button id="undoOne" class="btn danger">−1</button></div></div>
+<div class="panel"><h2>ذکر منتخب کریں</h2><div id="categories" class="category-grid"></div></div>
+<div class="stats"><div class="stat"><span>گروپ کی آج کی گنتی</span><b id="groupToday">0</b></div><div class="stat"><span>آپ کی آج کی گنتی</span><b id="myToday">0</b></div></div>
+</section>
+<section id="prayers" class="view"><div class="panel"><h2>آج کی پانچ نمازیں</h2><div class="muted center">نماز ادا کرنے کے بعد نشان لگائیں</div><div id="prayerChecks"></div><div class="notice" id="prayerSummary">آج 0 از 5 نمازیں مکمل</div></div><div class="panel"><h2>نماز کا ماہانہ ریکارڈ</h2><div id="prayerMonth" class="stats"></div></div></section>
+<section id="times" class="view"><div class="panel"><h2>نماز کے اوقات</h2><label class="muted" for="cityInput">شہر کا نام</label><input id="cityInput" class="field" value="Okara" placeholder="مثلاً Okara"><div class="row"><button id="getTimes" class="btn full">اوقات معلوم کریں</button></div><div id="timesDate" class="muted center"></div><div id="timesList"></div><div class="notice">اوقات آن لائن سروس سے حاصل ہوں گے۔ اپنے علاقے کے مستند مقامی کیلنڈر سے بھی تصدیق کر لیں۔</div></div></section>
+<section id="group" class="view"><div class="panel"><h2>گروپ کی آج کی کارکردگی</h2><div class="stat center"><span>تمام دوستوں کی مجموعی گنتی</span><b id="groupTotal">0</b></div><div id="todayBoard"></div></div><div class="panel"><h2>ممبرز کی کل گنتی</h2><div id="totalBoard"></div></div></section>
+<section id="reports" class="view"><div class="panel"><h2>آپ کی کارکردگی</h2><div class="stats"><div class="stat"><span>آج کی گنتی</span><b id="reportToday">0</b></div><div class="stat"><span>اب تک کل</span><b id="reportTotal">0</b></div><div class="stat"><span>آج مکمل نمازیں</span><b id="reportPrayers">0/5</b></div><div class="stat"><span>روزانہ ہدف</span><b id="reportGoal">5000</b></div></div></div></section>
+<section id="admin" class="view"><div class="panel"><h2>ایڈمن پینل</h2><label class="muted">روزانہ ذکر کا ہدف</label><input id="targetInput" class="field" type="number" min="1" placeholder="مثلاً 5000"><button id="saveTarget" class="btn full">ہدف محفوظ کریں</button><div id="adminMessage" class="muted center"></div></div><div class="panel"><h2>ممبرز کا خلاصہ</h2><div id="adminBoard"></div><div class="notice">ممبرز کے اکاؤنٹس اور گروپ کی رسائی Appwrite کی موجودہ اجازتوں کے مطابق چلتی ہے۔</div></div></section>
+</section><div class="foot">اللہ تعالیٰ ہماری حاضری اور عبادت قبول فرمائے</div></main>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>
 <script>
+'use strict';
 const {Client,Account,Databases,ID,Query,Permission,Role}=Appwrite;
+// موجودہ Appwrite پروجیکٹ کی سیٹنگز برقرار رکھی گئی ہیں
 const EP='https://sgp.cloud.appwrite.io/v1',PID='6b18de040039b2a3f545',DB='6b18de83002b831d1562',COL='6b18deb1000d3075c6c6',CFG='config';
 const client=new Client().setEndpoint(EP).setProject(PID),acc=new Account(client),db=new Databases(client);
-const $=i=>document.getElementById(i),show=(i,v)=>$(i).style.display=v?'':'none';
+const $=id=>document.getElementById(id),show=(id,on)=>$(id).classList.toggle('hidden',!on);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const nf=n=>Number(n||0).toLocaleString('en-IN');
-let st=null,mode='login',pend=0,tm=null,busy=false;
-const er=(m,c)=>{const e=new Error(m);e.code=c;return e};
-const mail=u=>u+'@durood.app';
-const msg=e=>e.type==='user_already_exists'||e.code===409?'یہ یوزر نیم پہلے سے موجود ہے':e.code===401?'یوزر نیم یا پاس ورڈ غلط ہے':e.code===429?'بہت زیادہ کوششیں، تھوڑی دیر بعد دوبارہ کریں':e.message;
-const pj=d=>{try{return JSON.parse(d.prayers)||{}}catch(e){return{}}};
-const nowIso=()=>new Date().toISOString();
-async function mine(u){
- try{return await db.getDocument(DB,COL,u.$id)}catch(e){if(e.code!==404)throw e;
-  return await db.createDocument(DB,COL,u.$id,{name:u.name,userld:u.$id,count:0,salam:0,tasbeeh:0,prayers:JSON.stringify({day:today(),today:0})},
-   [Permission.update(Role.user(u.$id)),Permission.delete(Role.user(u.$id))])}}
-async function cfg(u){
- try{return await db.getDocument(DB,COL,CFG)}catch(e){if(e.code!==404)throw e;
-  try{return await db.createDocument(DB,COL,CFG,{name:'config',userld:'config',count:5000,salam:0,tasbeeh:0,prayers:JSON.stringify({adminId:u.$id})},[Permission.update(Role.user(u.$id))])}
-  catch(x){return await db.getDocument(DB,COL,CFG)}}}
-async function api(p,b){
- b=b||{};
- if(p==='signup'||p==='login'){
-  const u=String(b.username||'').toLowerCase().trim(),pw=String(b.password||'');
-  if(p==='signup'){
-   if(!/^[a-z0-9_]{3,20}$/.test(u))throw er('یوزر نیم: 3 سے 20 حروف (انگلش، نمبر یا _)',400);
-   if(pw.length<8)throw er('پاس ورڈ کم از کم 8 حروف کا ہو',400);
-  }
-  try{await acc.deleteSession('current')}catch(e){}
-  try{
-   if(p==='signup')await acc.create(ID.unique(),mail(u),pw,String(b.name||u).trim().slice(0,30)||u);
-   await acc.createEmailPasswordSession(mail(u),pw);
-  }catch(e){throw er(msg(e),e.code)}
-  return{ok:1};
- }
- if(p==='logout'){try{await acc.deleteSession('current')}catch(e){}return{ok:1}}
- const u=await acc.get();
- const dt=b.date||today();
- if(p==='add'){
-  const n=parseInt(b.n,10);if(!Number.isInteger(n))throw er('غلط گنتی',400);
-  const d=await mine(u),x=pj(d),cur=x.day===dt?(x.today||0):0,v=Math.max(0,cur+n);
-  await db.updateDocument(DB,COL,u.$id,{count:Math.max(0,d.count+v-cur),prayers:JSON.stringify({day:dt,today:v})});
- }
- await mine(u);
- let c=await cfg(u);
- const admin=pj(c).adminId===u.$id;
- if(p==='target'){
-  if(!admin)throw er('صرف ایڈمن',403);
-  const n=parseInt(b.n,10);if(n>0)c=await db.updateDocument(DB,COL,CFG,{count:n});
- }
- const l=await db.listDocuments(DB,COL,[Query.limit(100)]);
- const board=l.documents.filter(d=>d.$id!==CFG).map(d=>{const x=pj(d);return{u:d.$id,name:d.name,today:x.day===dt?(x.today||0):0,total:d.count||0}});
- return{me:{u:u.$id,name:u.name,admin},target:c.count,board};
-}
-async function load(){try{st=await api('state');show('auth',0);show('app',1);render()}catch(e){if(e.code===401){st=null;show('app',0);show('auth',1)}else if(!st){show('auth',1);$('er').textContent=e.code+' '+e.message}}}
-function render(){if(!st)return;const t=today(),me=st.board.find(x=>x.u===st.me.u)||{today:0};
- $('hi').textContent='السلام علیکم، '+st.me.name;$('mine').textContent=nf(me.today);
- $('tl').textContent='ٹارگٹ: '+nf(st.target)+(me.today>=st.target?' ✅ پورا':'');
- $('rg').style.strokeDashoffset=553*(1-Math.min(1,me.today/st.target));
- $('gt').textContent=nf(st.board.reduce((a,x)=>a+x.today,0));
- const fill=(el,k)=>{el.innerHTML='';st.board.slice().sort((a,b)=>b[k]-a[k]).forEach(x=>{const p=document.createElement('div');p.className='p'+(x.u===st.me.u?' me':'');
-  const a=document.createElement('span'),b=document.createElement('b');a.textContent=x.name;b.textContent=nf(x[k])+(k==='today'&&x.today>=st.target?' ✅':'');p.append(a,b);el.append(p)})};
- fill($('td'),'today');fill($('tt'),'total');show('ad',st.me.admin);}
-function bump(n){const me=st.board.find(x=>x.u===st.me.u);if(me.today+n<0)return;me.today+=n;me.total+=n;pend+=n;render();clearTimeout(tm);tm=setTimeout(flush,600)}
-async function flush(){if(busy){tm=setTimeout(flush,300);return}const n=pend;if(!n)return;pend=0;busy=true;
- try{st=await api('add',{n,date:today()});render()}catch(e){pend+=n}busy=false}
-document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>bump(+b.dataset.n));
-$('add').onclick=()=>{const n=parseInt($('c').value,10);if(n>0){bump(n);$('c').value=''}};$('undo').onclick=()=>bump(-1);
-$('ts').onclick=async()=>{try{st=await api('target',{n:parseInt($('ti').value,10)});render()}catch(e){}};
-$('lo').onclick=async e=>{e.preventDefault();await api('logout',{});st=null;show('app',0);show('auth',1)};
-$('sw').onclick=e=>{e.preventDefault();mode=mode==='login'?'signup':'login';$('at').textContent=mode==='login'?'لاگ اِن':'نیا اکاؤنٹ';
- show('nm',mode==='signup');$('sw').textContent=mode==='login'?'نیا اکاؤنٹ بنائیں':'پہلے سے اکاؤنٹ ہے؟ لاگ اِن';$('er').textContent=''};
-$('go').onclick=async()=>{$('er').textContent='';try{await api(mode,{name:$('nm').value,username:$('us').value,password:$('pw').value});$('pw').value='';await load()}catch(e){$('er').textContent=e.message}};
-load();setInterval(()=>{if(st&&!pend&&!busy)load()},10000);
+const nf=n=>Number(n||0).toLocaleString('en-IN');const mail=u=>u+'@durood.app';
+const names=['درود پاک','درودِ ابراہیمی','درودِ تنجینا','سلام','اللہ','لا الٰہ الا اللہ','سبحان اللہ','الحمدللہ','اللہ اکبر','سبحان اللہ وبحمدہ','سبحان اللہ العظیم'];
+const prayers=['فجر','ظہر','عصر','مغرب','عشاء'];let st=null,mode='login',selected=0,pending=0,saveTimer=null,saving=false;
+const err=(m,c)=>{const e=new Error(m);e.code=c;return e};
+function parse(d){try{return JSON.parse(d.prayers)||{}}catch(e){return{}}}
+function dayData(d){const x=parse(d);if(x.day!==today())return{day:today(),today:0,cats:{},prayerDay:today(),prayers:{}};return{...x,cats:x.cats||{},prayers:x.prayers||{}}}
+function msg(e){if(e.type==='user_already_exists'||e.code===409)return'یہ یوزر نیم پہلے سے موجود ہے';if(e.code===401)return'یوزر نیم یا پاس ورڈ غلط ہے';if(e.code===429)return'بہت زیادہ کوششیں، تھوڑی دیر بعد دوبارہ کریں';return e.message||'کوئی مسئلہ پیش آیا'}
+async function mine(u){try{return await db.getDocument(DB,COL,u.$id)}catch(e){if(e.code!==404)throw e;return await db.createDocument(DB,COL,u.$id,{name:u.name,userld:u.$id,count:0,salam:0,tasbeeh:0,prayers:JSON.stringify({day:today(),today:0,cats:{},prayerDay:today(),prayers:{}})},[Permission.update(Role.user(u.$id)),Permission.delete(Role.user(u.$id))])}}
+async function cfg(u){try{return await db.getDocument(DB,COL,CFG)}catch(e){if(e.code!==404)throw e;try{return await db.createDocument(DB,COL,CFG,{name:'config',userld:'config',count:5000,salam:0,tasbeeh:0,prayers:JSON.stringify({adminId:u.$id})},[Permission.update(Role.user(u.$id))])}catch(x){return await db.getDocument(DB,COL,CFG)}}}
+async function authAction(action,b){const username=String(b.username||'').toLowerCase().trim(),password=String(b.password||'');if(action==='signup'){if(!/^[a-z0-9_]{3,20}$/.test(username))throw err('یوزر نیم 3 سے 20 انگلش حروف، نمبر یا _ پر مشتمل ہو',400);if(password.length<8)throw err('پاس ورڈ کم از کم 8 حروف کا ہو',400)}try{await acc.deleteSession('current')}catch(e){}try{if(action==='signup')await acc.create(ID.unique(),mail(username),password,String(b.name||username).trim().slice(0,30)||username);await acc.createEmailPasswordSession(mail(username),password)}catch(e){throw err(msg(e),e.code)}}
+async function getState(){const u=await acc.get(),doc=await mine(u),config=await cfg(u),cfgData=parse(config),list=await db.listDocuments(DB,COL,[Query.limit(100)]);const board=list.documents.filter(d=>d.$id!==CFG).map(d=>{const x=dayData(d);return{u:d.$id,name:d.name,today:x.today||0,total:Number(d.count||0)}});const me=board.find(x=>x.u===u.$id)||{u:u.$id,name:u.name,today:0,total:0};return{user:u,doc,config,target:Number(config.count||5000),admin:cfgData.adminId===u.$id,board,me}}
+async function load(){try{st=await getState();show('auth',false);show('app',true);$('helloName').textContent=st.me.name;show('adminBadge',st.admin);show('adminTab',st.admin);render()}catch(e){if(e.code===401){st=null;show('app',false);show('auth',true)}else{$('authError').textContent=msg(e);show('auth',true)}}}
+function getMyData(){return dayData(st.doc)}function totalToday(){const x=getMyData();const sum=Object.values(x.cats).reduce((a,b)=>a+Number(b||0),0);return sum||Number(x.today||0)}
+function renderCategories(){const box=$('categories');box.innerHTML='';names.forEach((name,i)=>{const b=document.createElement('button');b.className='cat'+(i===selected?' active':'');const x=getMyData();b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=name;const oldCount=(i===0&&!Object.keys(x.cats).length)?Number(x.today||0):Number(x.cats[i]||0);b.querySelector('span').textContent='آج: '+nf(oldCount);b.onclick=()=>{selected=i;$('counterTitle').textContent=name;render()};box.appendChild(b)})}
+function render(){if(!st)return;const x=getMyData(),n=Number(x.cats[selected]||(selected===0&&!Object.keys(x.cats).length?x.today:0)||0),all=totalToday(),circ=603;$('counterTitle').textContent=names[selected];$('todayCount').textContent=nf(n);$('totalCount').textContent=nf(st.me.total);$('goalText').textContent='ہدف: '+nf(st.target);$('progressRing').style.strokeDashoffset=circ*(1-Math.min(1,all/Math.max(1,st.target)));$('myToday').textContent=nf(all);$('groupToday').textContent=nf(st.board.reduce((a,b)=>a+b.today,0));$('groupTotal').textContent=nf(st.board.reduce((a,b)=>a+b.today,0));$('reportToday').textContent=nf(all);$('reportTotal').textContent=nf(st.me.total);$('reportGoal').textContent=nf(st.target);renderCategories();renderPrayers();renderBoards();$('reportPrayers').textContent=Object.values(x.prayers||{}).filter(Boolean).length+'/5';$('targetInput').value=st.target}
+function renderPrayers(){const x=getMyData(),box=$('prayerChecks');box.innerHTML='';prayers.forEach(p=>{const row=document.createElement('label');row.className='prayer';const text=document.createElement('span');text.textContent=p;const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!x.prayers[p];check.onchange=()=>savePrayer(p,check.checked);row.append(text,check);box.appendChild(row)});const done=Object.values(x.prayers||{}).filter(Boolean).length;$('prayerSummary').textContent='آج '+done+' از 5 نمازیں مکمل';const m=$('prayerMonth');m.innerHTML='<div class="stat"><span>آج مکمل نمازیں</span><b>'+done+'/5</b></div><div class="stat"><span>باقی نمازیں</span><b>'+(5-done)+'</b></div>'}
+function fillBoard(id,field){const el=$(id);el.innerHTML='';st.board.slice().sort((a,b)=>b[field]-a[field]).forEach(item=>{const r=document.createElement('div');r.className='list-row';const a=document.createElement('span'),b=document.createElement('b');a.textContent=item.name+(item.u===st.me.u?' (آپ)':'');b.textContent=nf(item[field]);r.append(a,b);el.appendChild(r)})}
+function renderBoards(){fillBoard('todayBoard','today');fillBoard('totalBoard','total');fillBoard('adminBoard','total')}
+async function saveData(mutator){if(!st)return;const doc=await db.getDocument(DB,COL,st.me.u),x=dayData(doc);mutator(x);x.today=Object.values(x.cats||{}).reduce((a,b)=>a+Number(b||0),0);const old=Number(doc.count||0),newTotal=Math.max(0,old+(x.today-(dayData(doc).today||0)));await db.updateDocument(DB,COL,st.me.u,{count:newTotal,prayers:JSON.stringify(x)});st=await getState();render()}
+function queueAdd(n){if(!st||!Number.isFinite(n)||n===0)return;const me=st.me;const x=getMyData();if((Number(x.cats[selected]||0)+n)<0)return;const d=st.doc;const data=dayData(d);data.cats[selected]=Math.max(0,Number(data.cats[selected]||0)+n);data.today=Object.values(data.cats).reduce((a,b)=>a+Number(b||0),0);const previous=dayData(d).today||0;st.doc={...d,count:Math.max(0,Number(d.count||0)+(data.today-previous)),prayers:JSON.stringify(data)};st.me.total=st.doc.count;st.me.today=data.today;st.board=st.board.map(b=>b.u===me.u?{...b,total:st.me.total,today:data.today}:b);render();clearTimeout(saveTimer);pending++;saveTimer=setTimeout(async()=>{if(saving)return;saving=true;try{const latest=await db.getDocument(DB,COL,st.me.u);const old=dayData(latest);const optimistic=dayData(st.doc);const merged={...old,cats:optimistic.cats,today:optimistic.today};await db.updateDocument(DB,COL,st.me.u,{count:st.me.total,prayers:JSON.stringify(merged)});pending=0;st=await getState();render()}catch(e){$('authError').textContent='ڈیٹا محفوظ نہیں ہو سکا: '+msg(e)}finally{saving=false}},650)}
+async function savePrayer(name,value){try{await saveData(x=>{if(!x.prayers||x.prayerDay!==today()){x.prayers={};x.prayerDay=today()}x.prayers[name]=value})}catch(e){alert('نماز کا ریکارڈ محفوظ نہیں ہو سکا: '+msg(e))}}
+async function saveTarget(){if(!st||!st.admin)return;const n=parseInt($('targetInput').value,10);if(!Number.isInteger(n)||n<1){$('adminMessage').textContent='درست ہدف لکھیں';return}try{await db.updateDocument(DB,COL,CFG,{count:n});st=await getState();render();$('adminMessage').textContent='ہدف محفوظ ہو گیا'}catch(e){$('adminMessage').textContent=msg(e)}}
+async function prayerTimes(){const city=$('cityInput').value.trim()||'Okara';$('timesList').innerHTML='<div class="empty">اوقات حاصل ہو رہے ہیں...</div>';try{const d=new Date(),date=String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();const url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Pakistan&method=1';const res=await fetch(url);if(!res.ok)throw new Error('سروس دستیاب نہیں');const json=await res.json();if(json.code!==200)throw new Error('اوقات حاصل نہیں ہوئے');const t=json.data.timings;$('timesDate').textContent=json.data.date.readable+' · '+city;const map=[['فجر',t.Fajr],['ظہر',t.Dhuhr],['عصر',t.Asr],['مغرب',t.Maghrib],['عشاء',t.Isha]];$('timesList').innerHTML='';map.forEach(([name,time])=>{const r=document.createElement('div');r.className='list-row';const a=document.createElement('span'),b=document.createElement('b');a.textContent=name;b.className='time';b.textContent=time;r.append(a,b);$('timesList').appendChild(r)})}catch(e){$('timesList').innerHTML='<div class="empty">نماز کے اوقات نہیں مل سکے۔ انٹرنیٹ یا شہر کا نام چیک کریں۔</div>'}}
+function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('tapCounter').onclick=()=>queueAdd(1);document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>queueAdd(Number(b.dataset.add)));$('undoOne').onclick=()=>queueAdd(-1);$('saveTarget').onclick=saveTarget;$('getTimes').onclick=prayerTimes;
+$('authSwitch').onclick=e=>{e.preventDefault();mode=mode==='login'?'signup':'login';$('authTitle').textContent=mode==='login'?'لاگ اِن':'نیا اکاؤنٹ بنائیں';show('nameInput',mode==='signup');$('authSwitch').textContent=mode==='login'?'نیا اکاؤنٹ بنائیں':'پہلے سے اکاؤنٹ ہے؟ لاگ اِن';$('authError').textContent=''};
+$('authGo').onclick=async()=>{$('authError').textContent='';try{await authAction(mode,{name:$('nameInput').value,username:$('userInput').value,password:$('passInput').value});$('passInput').value='';await load()}catch(e){$('authError').textContent=msg(e)}};
+$('logout').onclick=async()=>{try{await acc.deleteSession('current')}catch(e){}st=null;show('app',false);show('auth',true)};
+$('todayLabel').textContent=new Date().toLocaleDateString('ur-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+load();setInterval(()=>{if(st&&!pending&&!saving)load()},30000);
 </script></body></html>
+
