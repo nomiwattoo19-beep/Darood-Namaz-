@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -62,11 +61,11 @@ const pj=d=>{try{return JSON.parse(d.prayers)||{}}catch(e){return{}}};
 const nowIso=()=>new Date().toISOString();
 async function mine(u){
  try{return await db.getDocument(DB,COL,u.$id)}catch(e){if(e.code!==404)throw e;
-  return await db.createDocument(DB,COL,u.$id,{name:u.name,userId:u.$id,count:0,salam:0,tasbeeh:0,prayers:JSON.stringify({day:today(),today:0}),updatedAt:nowIso()},
+  return await db.createDocument(DB,COL,u.$id,{name:u.name,userld:u.$id,count:0,salam:0,tasbeeh:0,prayers:JSON.stringify({day:today(),today:0})},
    [Permission.update(Role.user(u.$id)),Permission.delete(Role.user(u.$id))])}}
 async function cfg(u){
  try{return await db.getDocument(DB,COL,CFG)}catch(e){if(e.code!==404)throw e;
-  try{return await db.createDocument(DB,COL,CFG,{name:'config',userId:'config',count:5000,salam:0,tasbeeh:0,prayers:JSON.stringify({adminId:u.$id}),updatedAt:nowIso()},[Permission.update(Role.user(u.$id))])}
+  try{return await db.createDocument(DB,COL,CFG,{name:'config',userld:'config',count:5000,salam:0,tasbeeh:0,prayers:JSON.stringify({adminId:u.$id})},[Permission.update(Role.user(u.$id))])}
   catch(x){return await db.getDocument(DB,COL,CFG)}}}
 async function api(p,b){
  b=b||{};
@@ -89,14 +88,14 @@ async function api(p,b){
  if(p==='add'){
   const n=parseInt(b.n,10);if(!Number.isInteger(n))throw er('غلط گنتی',400);
   const d=await mine(u),x=pj(d),cur=x.day===dt?(x.today||0):0,v=Math.max(0,cur+n);
-  await db.updateDocument(DB,COL,u.$id,{count:Math.max(0,d.count+v-cur),prayers:JSON.stringify({day:dt,today:v}),updatedAt:nowIso()});
+  await db.updateDocument(DB,COL,u.$id,{count:Math.max(0,d.count+v-cur),prayers:JSON.stringify({day:dt,today:v})});
  }
  await mine(u);
  let c=await cfg(u);
  const admin=pj(c).adminId===u.$id;
  if(p==='target'){
   if(!admin)throw er('صرف ایڈمن',403);
-  const n=parseInt(b.n,10);if(n>0)c=await db.updateDocument(DB,COL,CFG,{count:n,updatedAt:nowIso()});
+  const n=parseInt(b.n,10);if(n>0)c=await db.updateDocument(DB,COL,CFG,{count:n});
  }
  const l=await db.listDocuments(DB,COL,[Query.limit(100)]);
  const board=l.documents.filter(d=>d.$id!==CFG).map(d=>{const x=pj(d);return{u:d.$id,name:d.name,today:x.day===dt?(x.today||0):0,total:d.count||0}});
